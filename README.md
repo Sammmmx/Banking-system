@@ -1,7 +1,5 @@
 # Bank Account System
 
-![CI](https://github.com/Sammmmx/bank-account-system/actions/workflows/ci.yml/badge.svg)
-
 Introducing a small bank that runs in the terminal, written in Python. You can open savings and checking accounts, deposit, withdraw, transfer money, and close out the month, which pays interest on savings and charges a fee on checking.
 
 There is no web server and no database on purpose. I wanted the classes to be the whole point.
@@ -38,7 +36,6 @@ bank/
 ├── money.py          # safe handling of money amounts
 └── exceptions.py     # the error types
 main.py               # a walkthrough you can run
-tests/                # 68 tests
 ```
 
 ## Running it
@@ -46,8 +43,8 @@ tests/                # 68 tests
 You need Python 3.11 or newer. I tested it on 3.12.
 
 ```bash
-git clone https://github.com/Sammmmx/bank-account-system.git
-cd bank-account-system
+git clone https://github.com/Sammmmx/Banking-system.git
+cd Banking-system
 python main.py
 ```
 
@@ -90,15 +87,6 @@ Alice's total across her accounts: $1,050.15
 Total held by the bank:            $1,395.15
 ```
 
-To run the tests:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements-dev.txt
-pytest
-```
-
 ```
 
 ## Explaining Certain Functionalities 
@@ -109,19 +97,6 @@ pytest
 - **A transfer is all or nothing.** It looks up both accounts and checks the amount first, and only then moves money. A refused transfer leaves both balances and both histories untouched, and a test covers it.
 - **A failed withdrawal doesn't use up a savings account's monthly allowance.**
 - **Each account type keeps its own rules.** Adding a new account type means adding one class, and the `Bank` code doesn't change.
-
-## Tests
-
-`pytest` runs 68 tests. They cover:
-
-- amounts: valid, invalid, and the float trap
-- the rules of each account type, including the exact boundary values (the last cent of an overdraft, the last allowed withdrawal)
-- interest rounding
-- encapsulation: the balance can't be assigned, and history can't be edited
-- transfers, including failures that must change nothing
-- month end across mixed account types
-
-CI runs `ruff` and the tests on every push.
 
 ## Limitations
 
